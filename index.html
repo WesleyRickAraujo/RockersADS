@@ -107,38 +107,38 @@ footer{text-align:center;font-size:10px;color:rgba(255,255,255,.28);margin-top:2
 </head><body><div class="wrap">
 <span class="badge">✅ Medição ativada</span><span class="badge blue">30/11/2026</span>
 <h1>Agora sabemos o caminho <span>até o pedido</span></h1>
-<p class="sub">O cardápio da Brendi foi conectado ao Instagram (pixel e API de Conversões: ferramentas que registram cada passo do cliente). No primeiro dia, já vimos o caminho completo.</p>
+<p class="sub">O cardápio da Brendi foi conectado ao Instagram (pixel e API de Conversões: ferramentas que registram cada passo do cliente). No primeiro dia, já vimos cada etapa até o pedido.</p>
 
-<div class="section-title">🛒 O caminho do cliente hoje</div>
+<div class="section-title">🛒 O que aconteceu no cardápio hoje</div>
 <div class="glass">
  <div class="fn">
-  <div class="s"><div class="b" style="width:100%">216</div><div class="l"><b>Abriram o cardápio</b></div></div>
-  <div class="s"><div class="b" style="width:42%">31</div><div class="l"><b>Abriram um produto</b></div></div>
-  <div class="s"><div class="b" style="width:32%">14</div><div class="l"><b>Puseram no carrinho</b></div></div>
-  <div class="s"><div class="b" style="width:24%">4</div><div class="l"><b>Começaram o pedido</b></div></div>
-  <div class="s"><div class="b" style="width:20%">1</div><div class="l"><b>Pediram</b>com valor registrado</div></div>
+  <div class="s"><div class="b" style="width:100%">108</div><div class="l"><b>Aberturas do cardápio</b></div></div>
+  <div class="s"><div class="b" style="width:42%">31</div><div class="l"><b>Produtos abertos</b></div></div>
+  <div class="s"><div class="b" style="width:32%">14</div><div class="l"><b>Itens no carrinho</b></div></div>
+  <div class="s"><div class="b" style="width:24%">4</div><div class="l"><b>Pedidos iniciados</b></div></div>
+  <div class="s"><div class="b" style="width:20%">1</div><div class="l"><b>Pedido concluído</b>com o valor em R$</div></div>
  </div>
 </div>
 
-<div class="section-title">🕗 Quando o cliente chega</div>
+<div class="section-title">🕗 Quando o cardápio tem mais movimento</div>
 <div class="glass">
- <div class="label">Acessos ao cardápio por horário</div>
+ <div class="label">Aberturas do cardápio por horário</div>
  <div class="chart"><canvas id="h"></canvas></div>
- <p class="body" style="margin-top:12px">O horário de ouro é <b>das 20h às 21h</b>: metade dos acessos e quase todos os carrinhos do dia.</p>
+ <p class="body" style="margin-top:12px">O horário de ouro é <b>das 20h às 21h</b>: metade das aberturas e 12 dos 14 itens no carrinho.</p>
 </div>
 
 <div class="section-title">📊 O que passamos a medir</div>
 <div class="glass green">
- <div class="ck"><i>✓</i>Quantas pessoas abrem o cardápio</div>
- <div class="ck"><i>✓</i>Quais produtos elas olham</div>
- <div class="ck"><i>✓</i>Quem põe no carrinho e quem começa o pedido</div>
- <div class="ck"><i>✓</i>Cada pedido feito, com o valor em R$, inclusive no Pix</div>
- <div class="ck"><i>✓</i><span>A partir de quarta: <b style="color:#fff">quais pedidos vieram dos anúncios</b></span></div>
+ <div class="ck"><i>✓</i>Quantas vezes o cardápio é aberto, e em que horário</div>
+ <div class="ck"><i>✓</i>Quais produtos são abertos</div>
+ <div class="ck"><i>✓</i>Quantos itens vão ao carrinho e quantos pedidos são iniciados</div>
+ <div class="ck"><i>✓</i>Os pedidos feitos pelo cardápio, com o valor em R$</div>
+ <div class="ck"><i>✓</i><span>A partir de quarta: <b style="color:#fff">quantos pedidos o Instagram liga aos anúncios</b></span></div>
 </div>
 
 <div class="glass green cta">
  <h2>Quarta: anúncio com resultado em R$</h2>
- <p>A nova campanha de pedidos entra no ar <b>quarta, 02/12, às 17h30</b>. Pela primeira vez vamos ver <b>quantos pedidos e quanto em vendas</b> cada real investido trouxe.</p>
+ <p>A nova campanha de pedidos entra no ar <b>quarta, 02/12, às 17h30</b>. Pela primeira vez vamos ver <b>quantos pedidos e quanto em vendas</b> o Instagram liga a cada real investido.</p>
 </div>
 <footer>Rocker's Burger · Instagram + Brendi · 30/11/2026<br>Medição de pedidos ativada · ponto de partida antes dos anúncios</footer>
 </div>
@@ -146,7 +146,7 @@ footer{text-align:center;font-size:10px;color:rgba(255,255,255,.28);margin-top:2
 Chart.defaults.color='rgba(255,255,255,.55)';Chart.defaults.font.family='Manrope';Chart.defaults.font.weight=600;
 const lbl={id:'lbl',afterDatasetsDraw(c){c.ctx.save();c.ctx.font='800 12px Manrope';c.ctx.fillStyle='#fff';c.ctx.textAlign='center';
 c.getDatasetMeta(0).data.forEach((b,j)=>c.ctx.fillText(c.data.datasets[0].data[j],b.x,b.y-6));c.ctx.restore()}};
-const v=[10,26,18,44,113,5];
-new Chart(document.getElementById('h'),{type:'bar',data:{labels:['12–13h','16h','18h','19h','20h','21h'],datasets:[{data:v,backgroundColor:v.map(x=>x==113?'#3ecf8e':'rgba(255,255,255,.22)'),borderRadius:8,maxBarThickness:46}]},
-options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{y:{display:false,beginAtZero:true,max:130},x:{grid:{display:false}}}},plugins:[lbl]});
+const v=[6,13,9,22,56,2];
+new Chart(document.getElementById('h'),{type:'bar',data:{labels:['12–13h','16h','18h','19h','20h','21h'],datasets:[{data:v,backgroundColor:v.map(x=>x==56?'#3ecf8e':'rgba(255,255,255,.22)'),borderRadius:8,maxBarThickness:46}]},
+options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{y:{display:false,beginAtZero:true,max:66},x:{grid:{display:false}}}},plugins:[lbl]});
 </script></body></html>
