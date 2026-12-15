@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Rocker's Burger, roteiros para a Deborah</title>
+<meta name="description" content="Roteiros de Stories e Reels e ideias de oferta para os anúncios do Rocker's Burger, em formato de setlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Briefing de gravação no padrão visual dos relatórios (15/12/2026): papel claro com escuro automático,
+   Archivo, preto e mostarda da marca, sem emoji. Assinatura: os roteiros são as faixas de um setlist. */
+:root{color-scheme:light dark;
+  --papel:light-dark(#ffffff,#121212);--papel2:light-dark(#f3f3f1,#1c1c1b);
+  --tinta:light-dark(#151515,#f2f2f0);--texto:light-dark(#3d3d3d,#c9c9c6);--apoio:light-dark(#6e6e6b,#8f8f8b);
+  --linha:light-dark(#e2e2df,#2e2e2c);--mostarda:#ffbd59;--mostarda-tinta:light-dark(#9a5b00,#ffbd59);--mostarda-fundo:light-dark(#fff3dc,#2a2111);
+  --fonte:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--fonte);font-variant-numeric:tabular-nums lining-nums}
+::selection{background:var(--mostarda);color:#141414}
+.col{max-width:560px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-stretch:118%;font-weight:850;letter-spacing:-.01em;text-wrap:balance;color:var(--tinta)}
+h1{font-size:40px;line-height:1.02;margin:0 0 14px}
+h2{font-size:28px;line-height:1.08;margin:0 0 12px}
+h3{font-size:21px;line-height:1.15;margin:0 0 6px}
+p,li{color:var(--texto);text-wrap:pretty}p{margin:0 0 14px}strong{color:var(--tinta);font-weight:700}
+.nota{font-size:14px;color:var(--apoio);line-height:1.5}
+section{padding:44px 0;border-top:1px solid var(--linha)}
+.topo{background:#141414;color:#fff;padding:22px 0}
+.topo .col{display:flex;gap:14px;align-items:center}
+.topo img{width:60px;height:60px;border-radius:50%;flex:none}
+.topo b{display:block;font-stretch:118%;font-weight:850;font-size:19px}
+.topo span{font-size:14px;color:#bdbdb8}
+.abre{padding-top:34px;padding-bottom:30px}
+
+/* Regras de ouro: lista numerada simples */
+.regras{margin:18px 0 0;padding-left:22px}
+.regras li{margin:0 0 12px}
+.regras li::marker{font-weight:800;color:var(--tinta)}
+
+/* Ofertas: nome grande, como aparece na tela, e a regra que o dono define */
+.oferta{padding:20px 0;border-top:1px solid var(--linha)}
+.oferta:first-of-type{border-top:0;padding-top:6px}
+.tela{display:inline-block;font-stretch:118%;font-weight:850;font-size:17px;letter-spacing:.01em;background:#141414;color:#fff;padding:6px 10px;border-radius:6px;margin:8px 0 10px;line-height:1.2}
+.oferta p{margin:0 0 6px}
+.oferta .quem{font-size:15px;color:var(--apoio)}
+
+/* ASSINATURA: o setlist. Cada roteiro é uma faixa, com duração e onde vai tocar */
+.setlist{background:var(--papel2);border-radius:4px;padding:22px 20px;font-family:var(--mono);font-size:15px;margin:20px 0 0;border-top:6px solid var(--mostarda)}
+.setlist b{display:block;font-family:var(--fonte);font-stretch:118%;font-weight:850;font-size:22px;margin-bottom:12px}
+.setlist ol{margin:0;padding:0;list-style:none;counter-reset:f}
+.setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px dashed var(--apoio);color:var(--tinta);counter-increment:f}
+.setlist li::before{content:counter(f);font-weight:600;color:var(--mostarda-tinta)}
+.setlist li span:last-child{color:var(--apoio)}
+.setlist a{color:inherit;text-decoration:none}
+
+/* Roteiro plano a plano */
+.faixa{padding-top:8px}
+.meta{font-size:15px;color:var(--apoio);margin:0 0 14px}
+.planos{list-style:none;margin:0;padding:0}
+.planos li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--linha);margin:0;color:var(--texto)}
+.planos li>b{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--mostarda-tinta);padding-top:2px}
+.legenda{margin:16px 0 0;padding:14px 16px;background:var(--mostarda-fundo);border-radius:10px;color:var(--tinta);font-size:16px}
+.legenda b{display:block;font-size:14px;color:var(--mostarda-tinta);margin-bottom:2px}
+
+.lista{margin:12px 0 0;padding-left:22px}.lista li{margin:0 0 10px}
+.checar{list-style:none;margin:16px 0 0;padding:0}
+.checar li{padding:12px 0 12px 32px;border-top:1px solid var(--linha);position:relative;margin:0}
+.checar li::before{content:'';position:absolute;left:0;top:15px;width:18px;height:18px;border:2px solid var(--tinta);border-radius:4px}
+footer{padding:26px 0 44px;font-size:13px;color:var(--apoio);border-top:1px solid var(--linha)}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="col">
+<img src="../logo.png" alt="Logo Rocker's Burger">
+<div><b>Rocker's Burger</b><span>Roteiros de gravação para a Deborah, dezembro de 2026</span></div>
+</div></header>
+
+<main>
+<div class="col abre">
+<h1>O setlist de dezembro</h1>
+<p>Seis vídeos curtos para os anúncios e para o perfil. Quatro são Stories de pedido, feitos para quem já conhece a casa e só precisa de um motivo para pedir hoje. Dois são Reels de marca, para trazer gente nova ao perfil.</p>
+<p>Tudo cabe em <strong>uma tarde de gravação</strong>, antes de abrir, com três burgers montados na hora e uma porção de anéis.</p>
+
+<div class="setlist" id="topo-setlist">
+<b>Setlist</b>
+<ol>
+<li><a href="#s1">O corte</a><span>Stories, 7 s</span></li>
+<li><a href="#s2">O queijo que puxa</a><span>Stories, 6 s</span></li>
+<li><a href="#s3">Mesa para dois</a><span>Stories, 8 s</span></li>
+<li><a href="#s4">Comunicado oficial</a><span>Stories, 10 s</span></li>
+<li><a href="#r1">A lenda por trás do burger</a><span>Reels, 25 s</span></li>
+<li><a href="#r2">Da chapa para a porta</a><span>Reels, 15 s</span></li>
+</ol>
+</div>
+</div>
+
+<section><div class="col">
+<h2>Cinco regras que valem para todos os vídeos</h2>
+<ol class="regras">
+<li><strong>Movimento no primeiro segundo.</strong> Faca entrando, queijo esticando, chapa chiando. Nunca começar com o burger parado: no Stories, a pessoa decide em um segundo se fica.</li>
+<li><strong>O motivo para pedir vem escrito na tela</strong>, grande, nos três primeiros segundos. O texto do anúncio não aparece no Stories, então tudo o que importa precisa estar no vídeo.</li>
+<li><strong>Tudo funciona sem som.</strong> Legenda e texto na tela; o som (chapa, crocância) é bônus.</li>
+<li><strong>Zona livre.</strong> Nada escrito no topo nem no rodapé da tela, onde ficam o nome do perfil e o botão de pedir. Texto sempre no meio.</li>
+<li><strong>Fim com direção.</strong> O último segundo aponta para baixo: "toca em Pedir agora".</li>
+</ol>
+</div></section>
+
+<section><div class="col">
+<h2>Os motivos para pedir agora</h2>
+<p>Ideias de oferta leves, no espírito da casa: mais mimo do que desconto. O dono escolhe qual usar e define o valor e as regras; no vídeo, o texto entra no lugar marcado como <strong>[oferta]</strong>.</p>
+
+<div class="oferta">
+<h3>Bis da casa</h3>
+<span class="tela">NO SEU 1º PEDIDO, TEM BIS DA CASA</span>
+<p>No primeiro pedido pelo cardápio, a casa manda um extra de presente: uma porção de batata, anéis de cebola ou uma sobremesa. Como o bis no fim do show: ninguém pediu, todo mundo adora.</p>
+<p class="quem">O dono escolhe o item do bis e o valor mínimo do pedido.</p>
+</div>
+
+<div class="oferta">
+<h3>Passe de backstage</h3>
+<span class="tela">PASSE DE BACKSTAGE: CUPOM NO 1º PEDIDO</span>
+<p>O cupom de boas-vindas que já existe no cardápio Brendi, agora aparecendo no vídeo. A ideia é tratar quem pede pela primeira vez como convidado especial, não como cliente de promoção.</p>
+<p class="quem">O dono confirma o código e o valor do cupom.</p>
+</div>
+
+<div class="oferta">
+<h3>Setlist de Natal para dois</h3>
+<span class="tela">SETLIST DE NATAL: COMBO PARA DOIS, SÓ ATÉ 30/12</span>
+<p>Um combo de fim de ano com dois burgers da casa, acompanhamento e bebida, por tempo limitado. Dezembro é mês de pedir para dois e para a família; a data no vídeo dá o empurrão.</p>
+<p class="quem">O dono monta o combo e define o preço.</p>
+</div>
+
+<div class="oferta">
+<h3>Frete por conta da banda</h3>
+<span class="tela">FIM DE SEMANA: O FRETE É POR CONTA DA BANDA</span>
+<p>Entrega sem taxa em dias escolhidos, a partir de um valor. Tira o principal motivo para a pessoa abrir outro app.</p>
+<p class="quem">O dono escolhe os dias, o valor mínimo e até que distância vale.</p>
+</div>
+
+<div class="oferta">
+<h3>Quarta do Rock</h3>
+<span class="tela">QUARTA DO ROCK: TEM MIMO NO SEU PEDIDO</span>
+<p>Um agrado fixo às quartas, para o dia que abre a semana da casa ganhar movimento. Pode ser carne extra, molho da casa ou sobremesa.</p>
+<p class="quem">Fica para janeiro, para não rodar muitas ofertas ao mesmo tempo.</p>
+</div>
+<p class="nota" style="margin-top:14px">Para não confundir quem vê, no máximo duas ofertas no ar ao mesmo tempo. O Combo X Salada não entra como destaque em nenhum vídeo.</p>
+</div></section>
+
+<section id="s1"><div class="col faixa">
+<h2>1. O corte</h2>
+<p class="meta">Stories, 7 segundos. Chester. Câmera lenta (60 quadros) e luz de janela de lado.</p>
+<ul class="planos">
+<li><b>0 a 1 s</b><span>A faca desce no meio do Chester e a gema do ovo escorre. Close bem fechado. Texto: <strong>[oferta]</strong>.</span></li>
+<li><b>1 a 3 s</b><span>As duas metades se abrem para a câmera: as duas carnes, o bacon, a mussarela derretida.</span></li>
+<li><b>3 a 5 s</b><span>Uma porção cai na bandeja ao lado (se a oferta for o Bis da casa, é o próprio bis). Texto: a regra curta da oferta e a data.</span></li>
+<li><b>5 a 7 s</b><span>Uma mão pega uma metade e sai do quadro. Seta para baixo. Texto: <strong>Toca em Pedir agora</strong>.</span></li>
+</ul>
+<div class="legenda"><b>Texto do anúncio</b>Bateu a fome de Chester? [oferta] no cardápio do Rocker's. Toca em Pedir agora.</div>
+</div></section>
+
+<section id="s2"><div class="col faixa">
+<h2>2. O queijo que puxa</h2>
+<p class="meta">Stories, 6 segundos. Bruce Dickinson, o do catupiry. Som da chapa por baixo.</p>
+<ul class="planos">
+<li><b>0 a 1 s</b><span>Duas mãos separam o burger ao meio e o catupiry estica. Texto: <strong>Muito catupiry. Muito.</strong></span></li>
+<li><b>1 a 3 s</b><span>A câmera desce acompanhando o fio de queijo até a bandeja. Texto: <strong>[oferta]</strong>.</span></li>
+<li><b>3 a 6 s</b><span>Mordida de frente para a câmera. Texto: <strong>Toca em Pedir agora</strong>.</span></li>
+</ul>
+<div class="legenda"><b>Texto do anúncio</b>O Bruce Dickinson não economiza no catupiry. [oferta] no cardápio do Rocker's.</div>
+</div></section>
+
+<section id="s3"><div class="col faixa">
+<h2>3. Mesa para dois</h2>
+<p class="meta">Stories, 8 segundos. Filmado de cima, celular deitado no tripé. Mesa escura, luz quente e um pisca-pisca desfocado ao fundo.</p>
+<ul class="planos">
+<li><b>0 a 1 s</b><span>A bandeja cai na mesa de uma vez, com corte seco no impacto: dois burgers, acompanhamento e bebida. Texto: <strong>Setlist de Natal para dois</strong>.</span></li>
+<li><b>1 a 4 s</b><span>Duas mãos entram ao mesmo tempo e cada uma pega um burger.</span></li>
+<li><b>4 a 6 s</b><span>Texto: o que vem no combo e <strong>só até 30/12</strong>.</span></li>
+<li><b>6 a 8 s</b><span>A mesa já pela metade; uma mão rouba uma batata da outra. Texto: <strong>Toca em Pedir agora</strong>.</span></li>
+</ul>
+<div class="legenda"><b>Texto do anúncio</b>Natal pede rock e burger para dois. Setlist de Natal no cardápio do Rocker's, só até 30/12.</div>
+</div></section>
+
+<section id="s4"><div class="col faixa">
+<h2>4. Comunicado oficial</h2>
+<p class="meta">Stories, 8 a 10 segundos, com o dono, no estilo da Nota Oficial. Só para quem já segue a casa. Para os dias 23/12 e 26 e 27/12.</p>
+<ul class="planos">
+<li><b>0 a 1 s</b><span>O dono de frente, sério, com um papel na mão, a cozinha ao fundo. Texto: <strong>Comunicado oficial</strong>.</span></li>
+<li><b>1 a 5 s</b><span>Fala, com legenda palavra por palavra: "Informamos que o peru acabou. O pavê, ninguém quer. E a fome continua."</span></li>
+<li><b>5 a 8 s</b><span>Ele vira o papel para a câmera: é a foto do combo ou da oferta da semana. Texto: <strong>[oferta]</strong>.</span></li>
+<li><b>8 a 10 s</b><span>Aponta para baixo, ainda sério. Texto: <strong>Pede aqui</strong>.</span></li>
+</ul>
+<p class="nota" style="margin-top:14px">O humor da Nota Oficial funciona com quem já conhece o Rocker's. Este vídeo não vai para o anúncio de público novo.</p>
+</div></section>
+
+<section id="r1"><div class="col faixa">
+<h2>5. A lenda por trás do burger</h2>
+<p class="meta">Reels, 20 a 25 segundos, no formato do vídeo do Ozzy. Para o perfil e para o anúncio de marca. Primeiro: Robert Plant.</p>
+<ul class="planos">
+<li><b>0 a 2 s</b><span>Close da costela desfiada caindo no burger. Texto: <strong>Esse burger tem nome de quem cantou Stairway to Heaven</strong>.</span></li>
+<li><b>2 a 12 s</b><span>Montagem em cortes rápidos (pão, carne, coalho na chapa, costela, barbecue), com duas ou três frases curtas sobre o Robert Plant na tela.</span></li>
+<li><b>12 a 20 s</b><span>O burger pronto girando no prato e a mordida. Texto: os ingredientes.</span></li>
+<li><b>20 a 25 s</b><span>Texto: <strong>Qual lenda você pede? Segue para conhecer as 11.</strong></span></li>
+</ul>
+<p class="nota" style="margin-top:14px">A mesma fórmula serve para o James Hetfield e o Kurt Cobain. Um por semana mantém o perfil vivo.</p>
+</div></section>
+
+<section id="r2"><div class="col faixa">
+<h2>6. Da chapa para a porta</h2>
+<p class="meta">Reels, 12 a 15 segundos, sem fala, só o som da cozinha. Gravar numa noite movimentada, das 20h às 21h.</p>
+<ul class="planos">
+<li><b>0 a 2 s</b><span>A carne batendo na chapa, chiado alto, fumaça. Texto: <strong>Sexta, 20h, Parque 10</strong>.</span></li>
+<li><b>2 a 9 s</b><span>Cortes de um segundo: queijo derretendo sob a tampa, bacon, montagem, embalagem fechando.</span></li>
+<li><b>9 a 15 s</b><span>O pedido saindo pela porta na mão do entregador. Texto: <strong>Feito na hora. Pede pelo link da bio.</strong></span></li>
+</ul>
+</div></section>
+
+<section><div class="col">
+<h2>Na hora de gravar</h2>
+<ul class="lista">
+<li>Celular na vertical, câmera traseira, lente limpa, 4K a 60 quadros (a câmera lenta é para o corte e o queijo).</li>
+<li>Luz de janela ou uma luminária de lado. Nada de luz de teto direto em cima do burger.</li>
+<li>Pão brilhando: pincelar manteiga derretida no topo antes de filmar.</li>
+<li>Burger montado na hora. Queijo e gema perdem o brilho em dois minutos.</li>
+<li>Fundo escuro: bancada, tábua ou papel kraft. Nada de embalagem amassada no quadro.</li>
+<li>Cada plano gravado três vezes.</li>
+</ul>
+<h3 style="margin-top:30px">O que entregar</h3>
+<ul class="checar">
+<li>Três cortes ao meio (Chester)</li>
+<li>Três puxadas de queijo (Bruce Dickinson)</li>
+<li>Duas mordidas de frente</li>
+<li>A bandeja do combo filmada de cima, com as mãos entrando</li>
+<li>A chapa chiando, em close</li>
+<li>Os arquivos brutos, sem filtro e sem texto; a edição e o texto na tela entram depois, com a oferta escolhida</li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="col">Rocker's Burger, roteiros de dezembro de 2026. As ofertas só vão ao ar depois que o dono definir valores e regras.</div></footer>
+</body>
+</html>
