@@ -2,9 +2,9 @@
 (function(){
   var BASE='/RockersADS/';
   var css='#rk-bar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;justify-content:center;background:#141414;border-bottom:1px solid #2a2a2a;font-family:Archivo,system-ui,sans-serif}'+
-  '#rk-bar .in{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 20px;box-sizing:border-box;min-height:48px}'+
+  '#rk-bar .in{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 20px;box-sizing:border-box;min-height:48px}'+
   '#rk-bar .t{font-size:14px;font-weight:600;color:#d8d8d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-  '#rk-bar button{font-family:inherit;font-size:14px;font-weight:700;color:#141414;background:#ffbd59;border:0;border-radius:999px;padding:0 16px;min-height:36px;cursor:pointer;white-space:nowrap}'+
+  '#rk-bar button{font-family:inherit;font-size:14px;font-weight:700;color:#141414;background:#ffbd59;border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}'+
   '#rk-bar button:focus-visible,#rk-ov a:focus-visible,#rk-ov .x:focus-visible{outline:2px solid #ffbd59;outline-offset:2px}'+
   '#rk-ov{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding-top:60px}'+
   '#rk-ov.on{display:flex}'+
