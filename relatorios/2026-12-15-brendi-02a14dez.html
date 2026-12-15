@@ -20,6 +20,8 @@
   --mostarda:#ffbd59;
   --mostarda-tinta:light-dark(#9a5b00,#ffbd59);
   --mostarda-fundo:light-dark(#fff3dc,#2a2111);
+  --verde-tinta:light-dark(#17693f,#6fd9a2);
+  --verde-fundo:light-dark(#e3f3ea,#14281d);
   --barra:light-dark(#151515,#eaeae7);
   --barra-off:light-dark(#d6d6d2,#3a3a38);
   --faixa:#141414;
@@ -127,6 +129,20 @@ section{padding:44px 0;border-top:1px solid var(--linha)}
 .saldo p{color:#2b2b2b}
 .saldo strong{color:#141414}
 .saldo .num{color:#141414;font-size:56px;line-height:1}
+/* Selos: só dois sentidos. Verde = resultado em pedidos e faturamento. Mostarda = oportunidade ou recarga. */
+.selo{display:inline-block;font:700 15px/1.3 var(--fonte);white-space:nowrap}
+.selo.ok{color:var(--verde-tinta)}
+.selo.op{color:var(--mostarda-tinta)}
+.saldo .selo.op{color:#141414}
+.selo + h2{margin-top:12px}
+h2 + .selo{margin:0 0 16px}
+/* A conta do período: investido nos anúncios ao lado dos pedidos do Instagram, mesmo período nos dois lados */
+.conta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;margin:18px 0 8px;border-top:3px solid var(--tinta);border-bottom:1px solid var(--linha)}
+.conta div{padding:12px 0 14px}
+.conta div+div{padding-left:16px;border-left:1px solid var(--linha)}
+.conta span{display:block;font-size:14px;color:var(--apoio);line-height:1.3}
+.conta .selo{display:inline-block;white-space:normal;color:var(--verde-tinta)}
+.conta .num{display:block;font-size:34px;line-height:1.1;margin:4px 0 8px;white-space:nowrap}
 footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 </style>
 </head>
@@ -144,6 +160,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 
 <div class="hero-num"><span class="num">29</span><em>pedidos saíram do Instagram e somaram R$&nbsp;2.162</em></div>
 <p class="nota">Pedidos que chegaram à Brendi vindos do Instagram (anúncios, perfil e link da bio) desde 26/11, quando o cardápio entrou no ar. Não é o total da loja. Ticket médio desses pedidos: R$&nbsp;74,56.</p>
+<div class="conta" role="group" aria-label="Investido em anúncios e pedidos do Instagram, de 26/11 a 14/12">
+<div><span>Investido em anúncios</span><b class="num">R$&nbsp;264</b></div>
+<div><span>Em pedidos do Instagram</span><b class="num">R$&nbsp;2.162</b><span class="selo ok">8 vezes o investido</span></div>
+</div>
+<p class="nota">Mesmo período nos dois lados, de 26/11 a 14/12. O investido é o que foi pago à Meta, com impostos.</p>
 <div class="destaque"><p>O tráfego pago está no caminho desses pedidos: <strong>9 em cada 10 toques no link do Instagram vieram de um anúncio.</strong></p></div>
 
 <ul class="dados">
@@ -191,6 +212,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 </div></section>
 
 <section><div class="col">
+<span class="selo op">Oportunidade</span>
 <h2>118 carrinhos montados, 43 ficaram pelo caminho</h2>
 <p>Cada quadrado é um carrinho montado no cardápio entre 2 e 14/12, medido pelo pixel (o código da Meta instalado no cardápio).</p>
 <div class="pontos" id="pontos" role="img" aria-label="118 carrinhos: 75 foram ao pagamento e 43 pararam antes"></div>
@@ -203,6 +225,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 
 <section><div class="col">
 <h2>Quem usa cupom gasta mais</h2>
+<span class="selo ok">Ticket 7% maior com cupom</span>
 <p>O cupom de boas-vindas da Brendi, <strong>BEMVINDO10</strong>, trouxe <strong>11 pedidos de 11 clientes</strong>, mesmo sem aparecer em nenhum anúncio.</p>
 <div class="cmp" role="img" aria-label="Ticket médio: com cupom R$ 79,76, pedidos do Instagram R$ 74,56">
 <div><span>Com o cupom</span><i style="width:100%"></i><b>R$&nbsp;79,76</b></div>
@@ -212,6 +235,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 </div></section>
 
 <section><div class="col">
+<span class="selo op">Oportunidade</span>
 <h2>O próximo passo é o anúncio parecer uma oportunidade</h2>
 <p>Nos apps de delivery, quem abre o celular vê um motivo para pedir agora. Nosso anúncio já leva gente com fome ao cardápio. A proposta é dar esse motivo, com a oferta escrita na tela, grande, no primeiro segundo do Stories:</p>
 <ul class="formatos">
@@ -240,6 +264,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
 </main>
 
 <section class="saldo"><div class="col">
+<span class="selo op">Recarga</span>
 <h2>Adicionar saldo até quinta, 17/12</h2>
 <p><span class="num">R$&nbsp;71</span></p>
 <p>É o saldo aproximado da conta de anúncios, calculado hoje, terça 15/12, às 8h30. No ritmo atual ele cobre quarta, quinta e sexta e deve acabar <strong>no sábado, 19/12, por volta das 20h30</strong>, no meio do melhor dia da semana. Adicionando até quinta, os anúncios seguem no ar no fim de semana.</p>
