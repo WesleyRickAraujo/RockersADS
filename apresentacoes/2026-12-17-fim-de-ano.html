@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Rocker’s Burger, fim de dezembro e janeiro</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#2a2a28;overflow-x:clip}
+.pagina{max-width:1200px;margin:0 auto;padding:16px 12px 40px;display:flex;flex-direction:column;gap:14px}
+.quadro{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#FBFBF8}
+.quadro>section{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--s,0.5));box-sizing:border-box}
+.barra-topo{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:14px 12px 0;font:600 15px 'Archivo',Arial,sans-serif;color:#d9d9d4}
+.barra-topo button{font:700 15px 'Archivo',Arial,sans-serif;background:none;border:0;color:#FFBD59;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;cursor:pointer}
+body.apresentando{background:#000;overflow:hidden}
+body.apresentando .barra-topo{display:none}
+body.apresentando .pagina{max-width:none;padding:0;height:100vh;justify-content:center;align-items:center}
+body.apresentando .quadro{display:none;width:min(100vw,calc(100vh*16/9))}
+body.apresentando .quadro.atual{display:block}
+:root{--papel:#FBFBF8;--papel2:#F1F0EB;--tinta:#141414;--texto:#3D3D3A;--apoio:#6B6B66;--linha:#DEDDD7;--mostarda:#FFBD59;--mostarda-tinta:#8A5200;--mostarda-fundo:#FFF1D6;--verde:#17693F}
+section{padding:128px;background:var(--papel);color:var(--tinta);font-family:'Archivo',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums;display:flex;flex-direction:column}
+section.escuro{background:var(--tinta);color:#F2F2EE}
+section.mostarda{background:var(--mostarda);color:var(--tinta)}
+h1,h2,h3{font-family:'Archivo',Arial,sans-serif;font-stretch:118%;font-weight:850;letter-spacing:-0.01em;margin:0;color:inherit}
+h1{font-size:112px;line-height:1.0}
+h2{font-size:72px;line-height:1.04;max-width:1500px}
+h3{font-size:32px;line-height:1.15;margin:0 0 10px}
+p{margin:0;font-size:30px;line-height:1.45;color:var(--texto)}
+.escuro p{color:#C9C9C4}
+.lead{font-size:38px;line-height:1.4;color:var(--texto);max-width:1300px;margin-top:28px}
+.escuro .lead{color:#D6D6D1}
+.nota{font-size:24px;color:var(--apoio);line-height:1.4}
+.escuro .nota{color:#A3A39E}
+.ouro{color:var(--mostarda-tinta)}
+.escuro .ouro{color:var(--mostarda)}
+.verde{color:var(--verde)}
+.rodape{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.rodape p{font-size:24px;color:var(--apoio)}
+.escuro .rodape p{color:#8F8F8B}
+.com-rodape{padding:128px 128px 160px}
+.marca{display:flex;align-items:center;gap:20px}
+.marca p{font-size:26px;font-weight:700;color:#F2F2EE;font-stretch:118%}
+.filete{width:120px;height:10px;background:var(--mostarda)}
+.grande{font-size:112px;font-weight:850;font-stretch:118%;line-height:1;color:var(--tinta);white-space:nowrap}
+.escuro .grande{color:#F2F2EE}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:56px}
+.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px;margin-top:56px}
+.bloco{border-top:6px solid var(--tinta);padding-top:24px}
+.bloco.m{border-top-color:var(--mostarda)}
+.escuro .bloco{border-top-color:#F2F2EE}
+.escuro .bloco.m{border-top-color:var(--mostarda)}
+.bloco .num{font-size:72px;font-weight:850;font-stretch:118%;line-height:1;color:var(--tinta);margin-bottom:14px;white-space:nowrap}
+.escuro .bloco .num{color:#F2F2EE}
+.bloco .num.ouro{color:var(--mostarda-tinta)}
+.escuro .bloco .num.ouro{color:var(--mostarda)}
+.bloco .num.verde{color:var(--verde)}
+.linhas{margin-top:48px;border-top:2px solid var(--tinta)}
+.linha{display:grid;grid-template-columns:420px 1fr;gap:48px;padding:22px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.linha .rot{font-size:32px;font-weight:850;font-stretch:118%;color:var(--tinta);line-height:1.15}
+.linha .rot.ouro{color:var(--mostarda-tinta)}
+.funil{margin-top:44px;display:flex;flex-direction:column;gap:14px}
+.fl{display:grid;grid-template-columns:480px 1fr 150px;gap:28px;align-items:center}
+.fl p{font-size:30px}
+.fl .v{font-size:32px;font-weight:850;font-stretch:118%;color:var(--tinta);text-align:right}
+.barra{height:44px;background:var(--tinta)}
+.barra.m{background:var(--mostarda)}
+.tela{display:inline-block;background:var(--tinta);color:#F2F2EE;font-size:30px;font-weight:850;font-stretch:118%;padding:10px 18px;margin:0 0 18px;line-height:1.2}
+.cal{margin-top:44px;border-top:2px solid var(--tinta)}
+.dia{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:18px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.dia .d{font-size:30px;font-weight:850;font-stretch:118%;color:var(--tinta);white-space:nowrap}
+.dia .d.ouro{color:var(--mostarda-tinta)}
+.antes{background:var(--papel2);padding:40px}
+.depois{background:var(--tinta);padding:40px}
+.depois h3{color:var(--mostarda)}
+.depois p{color:#D6D6D1}
+.check{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--linha);align-items:start}
+.caixa{width:30px;height:30px;border:3px solid var(--tinta);margin-top:6px}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes cresce{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anima{animation:sobe .5s ease-out both}
+.a2{animation-delay:.15s}.a3{animation-delay:.3s}.a4{animation-delay:.45s}
+.barra{transform-origin:left center;animation:cresce .7s ease-out both}
+
+</style></head><body>
+<div class="barra-topo"><span>Rocker’s Burger, fim de dezembro e janeiro</span><button type="button" id="apresentar">Tela cheia</button></div>
+<main class="pagina">
+<div class="quadro" aria-label="Slide 1"><section id="cover" class="escuro">
+<div class="marca"><div class="filete"></div><p>Rocker’s Burger, tráfego pago</p></div>
+<div style="flex:1"></div>
+<h1 class="anima" style="max-width:1500px">Fim de ano com um motivo para pedir hoje</h1>
+<p class="lead anima a2">O plano para o fim de dezembro e para janeiro: cupons, descontos e mimos, e como os vídeos dos anúncios mudam a partir de agora.</p>
+<div style="flex:1"></div>
+<p class="nota">Dezembro de 2026</p>
+</section></div>
+<div class="quadro" aria-label="Slide 2"><section id="conquista" class="com-rodape">
+<h2>O Instagram virou porta de pedido</h2>
+<p class="lead">Desde que o cardápio passou para a Brendi, no fim de novembro, a vitrine digital da casa está movimentada.</p>
+<div class="tres">
+<div class="bloco anima"><p class="num">2.678</p><p>vezes que o cardápio foi aberto de 2 a 14 de dezembro, com os anúncios no ar</p></div>
+<div class="bloco anima a2"><p class="num verde">29 pedidos</p><p>entregues com a marca “Instagram” na Brendi, de 26/11 a 16/12, somando R$&nbsp;2.162</p></div>
+<div class="bloco anima a3"><p class="num">117</p><p>pedidos entregues pela Brendi de 26/11 a 16/12, com ticket médio de R$&nbsp;75,66</p></div>
+</div>
+<div class="rodape"><p>Fontes: Gerenciador de Eventos da Meta (pixel do cardápio) e relatórios da Brendi</p><p>2</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 3"><section id="funil" class="com-rodape">
+<h2>Muita gente olha. O próximo passo é fazer mais gente pedir</h2>
+<div class="funil">
+<div class="fl anima"><p>Vezes que o cardápio foi aberto</p><div class="barra" style="width:100%"></div><p class="v">2.678</p></div>
+<div class="fl anima a2"><p>Lanches abertos para ver</p><div class="barra" style="width:12%"></div><p class="v">323</p></div>
+<div class="fl anima a2"><p>Lanches no carrinho</p><div class="barra m" style="width:4.4%"></div><p class="v">118</p></div>
+<div class="fl anima a3"><p>Finalizações iniciadas</p><div class="barra m" style="width:2.8%"></div><p class="v">75</p></div>
+<div class="fl anima a3"><p>Pedidos concluídos no cardápio</p><div class="barra m" style="width:1.4%"></div><p class="v">36</p></div>
+</div>
+<p class="lead" style="margin-top:44px">A maior parte das pessoas abre, dá uma olhada e deixa para depois. É o comportamento normal de quem navega no celular. A boa notícia: <b>essas pessoas já conhecem a casa e já estão no cardápio</b>. Falta só um motivo para decidir hoje.</p>
+<div class="rodape"><p>Cardápio Brendi, 2 a 14/12. Contamos vezes, não pessoas. Pedidos por telefone, WhatsApp e balcão não entram aqui</p><p>3</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 4"><section id="porque" class="escuro com-rodape">
+<h2>Por que a pessoa olha e não pede na hora?</h2>
+<div class="tres">
+<div class="bloco m anima"><h3>Está comparando</h3><p>No celular, a mesma pessoa tem vários cardápios abertos. Ganha quem dá um motivo a mais.</p></div>
+<div class="bloco m anima a2"><h3>Está esperando a hora</h3><p>Vê o anúncio às 18h e pensa “mais tarde eu peço”. Sem um prazo, o “mais tarde” às vezes não chega.</p></div>
+<div class="bloco m anima a3"><h3>Quer sentir que fez bom negócio</h3><p>Pedir delivery é um pequeno luxo. A pessoa quer sentir que aproveitou uma oportunidade.</p></div>
+</div>
+<p class="lead" style="margin-top:64px">Nada disso fala mal do lanche ou do preço. É só como o cliente de delivery decide.</p>
+<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>4</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 5"><section id="vantagem" class="com-rodape">
+<h2>O cliente quer sentir que está levando vantagem</h2>
+<div class="duas" style="grid-template-columns:640px 1fr;align-items:start">
+<div class="anima"><p class="grande ouro" style="font-size:180px">83%</p><p style="margin-top:16px">dos brasileiros topam experimentar uma marca nova quando veem uma boa oferta</p></div>
+<div class="linhas anima a2" style="margin-top:0">
+<div class="linha" style="grid-template-columns:260px 1fr"><p class="rot">Oportunidade</p><p>“Se eu não pedir hoje, perco.” Um prazo curto dá o empurrão.</p></div>
+<div class="linha" style="grid-template-columns:260px 1fr"><p class="rot">Presente</p><p>“Ganhei algo a mais.” O mimo fica na memória mais que o preço.</p></div>
+<div class="linha" style="grid-template-columns:260px 1fr"><p class="rot">Exclusividade</p><p>“Isso é só para quem segue o Rocker’s.” Faz a pessoa se sentir da casa.</p></div>
+</div>
+</div>
+<div class="rodape"><p>Fonte: pesquisa iFood Ads com Opinion Box, março de 2026, 1.671 entrevistas</p><p>5</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 6"><section id="prova" class="com-rodape">
+<h2>A casa já tem a prova: quem usou cupom gastou mais</h2>
+<div class="duas">
+<div class="bloco anima"><p class="num verde">11 pedidos</p><p>com o cupom de boas-vindas da Brendi (BEMVINDO10), cada um de um cliente diferente</p></div>
+<div class="bloco anima a2"><p class="num verde">R$&nbsp;79,76</p><p>de ticket médio nesses pedidos, acima da média geral da loja no mesmo período (R$&nbsp;76,44)</p></div>
+</div>
+<p class="lead" style="margin-top:56px">E isso aconteceu com um cupom que quase ninguém vê, porque ele só aparece dentro do cardápio. <span class="ouro"><b>Imagine esse cupom aparecendo nos vídeos.</b></span></p>
+<div class="rodape"><p>Fonte: Brendi, relatório de vendas e cupons, 17/11 a 17/12/2026</p><p>6</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 7"><section id="ferramentas" class="com-rodape">
+<h2>Cupom, desconto e mimo: cada um tem uma função</h2>
+<div class="linhas">
+<div class="linha anima"><p class="rot ouro">Mimo<br><span style="font-size:24px;font-weight:600;color:var(--apoio)">Bis da casa</span></p><p>Um extra de presente no pedido: batata, anéis ou sobremesa. Não mexe no preço do lanche e deixa lembrança. Vocês escolhem o item e o valor mínimo.</p></div>
+<div class="linha anima a2"><p class="rot ouro">Cupom<br><span style="font-size:24px;font-weight:600;color:var(--apoio)">Passe de backstage</span></p><p>O cupom de boas-vindas, agora aparecendo no vídeo. Trata quem pede pela primeira vez como convidado. Ainda mostra quantos pedidos vieram dele.</p></div>
+<div class="linha anima a3"><p class="rot ouro">Combo<br><span style="font-size:24px;font-weight:600;color:var(--apoio)">Setlist de Natal para dois</span></p><p>Dois burgers, acompanhamento e bebida por tempo limitado. Dezembro é mês de pedir para dois e para a família.</p></div>
+<div class="linha anima a4"><p class="rot ouro">Frete<br><span style="font-size:24px;font-weight:600;color:var(--apoio)">Por conta da banda</span></p><p>Entrega sem taxa em dias escolhidos, a partir de um valor. Tira o motivo para abrir outro aplicativo.</p></div>
+</div>
+<div class="rodape"><p>Valores, itens e regras de cada oferta são decisão de vocês</p><p>7</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 8"><section id="videos" class="com-rodape">
+<h2>Os vídeos dos anúncios passam a mostrar a vantagem</h2>
+<div class="duas" style="gap:48px">
+<div class="antes anima"><h3>Até agora</h3><p>O vídeo mostrava o lanche e despertava a vontade. Funcionou para levar gente ao perfil e ao cardápio.</p></div>
+<div class="depois anima a2"><h3>A partir de agora</h3><p>O mesmo lanche, mais um motivo para pedir hoje escrito na tela logo no primeiro segundo.</p></div>
+</div>
+<div class="tres" style="margin-top:48px;gap:40px">
+<div class="anima a3"><p class="tela">CUPOM NO 1º PEDIDO</p><p>A vantagem aparece grande, no meio da tela, nos três primeiros segundos.</p></div>
+<div class="anima a3"><p class="tela">SÓ ATÉ 30/12</p><p>Um prazo curto e claro. Dá o “é hoje” sem pressão.</p></div>
+<div class="anima a4"><p class="tela">TOCA EM PEDIR AGORA</p><p>O fim do vídeo aponta direto para o botão do cardápio.</p></div>
+</div>
+<div class="rodape"><p>Roteiros de gravação com a Deborah: wesleyrickaraujo.github.io/RockersADS/deborah</p><p>8</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 9"><section id="dezembro" class="com-rodape">
+<h2>Fim de dezembro: aproveitar o mês de pedir para a família</h2>
+<div class="cal">
+<div class="dia anima"><p class="d">Até sáb 19/12</p><p>Escolher as ofertas, criar os cupons na Brendi e gravar os vídeos com a Deborah</p></div>
+<div class="dia anima a2"><p class="d">Ter 22/12</p><p>Vídeos com a vantagem entram nos anúncios (terça, com a casa fechada)</p></div>
+<div class="dia anima a2"><p class="d ouro">Qui 24 e sex 25</p><p>Véspera e Natal: confirmar se a casa abre e em que horário</p></div>
+<div class="dia anima a3"><p class="d">Sáb 26 e dom 27</p><p>“A ceia acabou, a fome não”: o combo para dois ganha destaque</p></div>
+<div class="dia anima a3"><p class="d ouro">Qua 30 e qui 31</p><p>Último dia do combo de Natal e réveillon: confirmar funcionamento</p></div>
+</div>
+<div class="rodape"><p>Datas de funcionamento nos feriados a confirmar com vocês</p><p>9</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 10"><section id="janeiro" class="com-rodape">
+<h2>Janeiro: uma vantagem fixa para criar hábito</h2>
+<div class="tres">
+<div class="bloco m anima"><h3>Quarta do Rock</h3><p>Um mimo fixo toda quarta, o dia que abre a semana da casa. Dá movimento a um dia mais calmo e vira costume.</p></div>
+<div class="bloco m anima a2"><h3>Boas-vindas sempre à vista</h3><p>O cupom do primeiro pedido aparece nos vídeos o mês inteiro, para quem ainda não pediu pelo cardápio.</p></div>
+<div class="bloco m anima a3"><h3>Frete em dias escolhidos</h3><p>Uma segunda rodada, se vocês quiserem: entrega sem taxa nos dias e distâncias que vocês definirem.</p></div>
+</div>
+<p class="lead" style="margin-top:56px">Depois das festas, o cliente fica mais atento ao bolso. Uma vantagem fixa e simples ajuda a casa a continuar sendo lembrada.</p>
+<div class="rodape"><p>Sugestão: no máximo duas ofertas no ar ao mesmo tempo, trocando a cada duas semanas</p><p>10</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 11"><section id="decisoes" class="com-rodape">
+<h2>O que precisamos combinar hoje</h2>
+<div style="margin-top:40px;border-top:2px solid var(--tinta)">
+<div class="check anima"><div class="caixa"></div><p><b>Quais ofertas entram</b> em dezembro (até duas) e qual fica para janeiro</p></div>
+<div class="check anima a2"><div class="caixa"></div><p><b>Valores e regras</b> de cada uma: item do mimo, valor do cupom, pedido mínimo, validade</p></div>
+<div class="check anima a2"><div class="caixa"></div><p><b>O código de cada cupom</b> criado por vocês na Brendi, para ele aparecer igualzinho nos vídeos</p></div>
+<div class="check anima a3"><div class="caixa"></div><p><b>Funcionamento nos feriados:</b> 24, 25 e 31 de dezembro e 1º de janeiro</p></div>
+<div class="check anima a3"><div class="caixa"></div><p><b>Dia de gravação</b> com a Deborah, com os lanches montados na hora</p></div>
+</div>
+<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>11</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 12"><section id="acompanhar" class="com-rodape">
+<h2>Como vamos acompanhar</h2>
+<div class="tres">
+<div class="bloco anima"><p class="num verde">Cupons usados</p><p>Quantos pedidos usaram o código mostrado nos vídeos, direto no relatório da Brendi</p></div>
+<div class="bloco anima a2"><p class="num verde">Pedidos</p><p>Pedidos vindos do Instagram e pedidos atribuídos aos anúncios, semana a semana</p></div>
+<div class="bloco anima a3"><p class="num">Carrinhos</p><p>Quantas visitas ao cardápio viram carrinho, para saber se a vantagem está convencendo</p></div>
+</div>
+<p class="lead" style="margin-top:56px">Toda semana apresentamos esses números a vocês e ajustamos oferta e vídeo pelo que deu mais pedido.</p>
+<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>12</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 13"><section id="fecho" class="mostarda">
+<div style="flex:1"></div>
+<h1 class="anima" style="max-width:1560px;font-size:104px">A vitrine já está cheia. Agora a gente dá o motivo para entrar.</h1>
+<p class="lead anima a2" style="color:#3A2A0A">Os anúncios continuam levando gente ao cardápio. A vantagem faz mais dessas visitas virarem pedido.</p>
+<div style="flex:1"></div>
+<p class="nota" style="color:#3A2A0A">Rocker’s Burger, dezembro de 2026</p>
+</section></div>
+</main>
+<script>
+(function(){
+var q=[].slice.call(document.querySelectorAll('.quadro')),i=0;
+function escala(){q.forEach(function(el){el.firstElementChild.style.setProperty('--s',el.clientWidth/1920);});}
+function mostra(n){i=Math.max(0,Math.min(q.length-1,n));q.forEach(function(el,k){el.classList.toggle('atual',k===i);});escala();}
+function sai(){document.body.classList.remove('apresentando');escala();}
+document.getElementById('apresentar').addEventListener('click',function(){document.body.classList.add('apresentando');mostra(0);var d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(function(){});});
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('apresentando'))return;
+if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();mostra(i+1);}
+else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();mostra(i-1);}
+else if(e.key==='Escape')sai();});
+document.addEventListener('click',function(e){if(!document.body.classList.contains('apresentando')||e.target.id==='apresentar')return;mostra(e.clientX>window.innerWidth/3?i+1:i-1);});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)sai();});
+window.addEventListener('resize',escala);if(window.ResizeObserver)new ResizeObserver(escala).observe(document.body);escala();
+})();
+</script>
+</body></html>
