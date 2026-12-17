@@ -253,19 +253,33 @@ p{margin:0;font-size:30px;line-height:1.45;color:var(--texto)}
 <div style="flex:1"></div>
 <p class="nota" style="color:#3A2A0A">Rocker’s Burger, dezembro de 2026</p>
 </section></div>
+<div class="quadro" aria-label="Slide 16"><section id="marca" class="escuro com-rodape">
+<h2>A nova cara da casa</h2>
+<div class="duas" style="margin-top:40px;gap:96px">
+<div class="anima"><img src="fim-de-ano-arquivos/logo-original.png" alt="Logo original do Rocker’s Burguer: selo redondo amarelo e branco com hambúrguer, duas guitarras, faixa branca saindo dos lados, ROCKERS BURGUER, estrelas e 2023" style="width:500px;height:500px;object-fit:contain;display:block"><h3 style="margin-top:28px">Logo original</h3><p>O selo de 2023, com a faixa saindo dos lados.</p></div>
+<div class="anima a2"><img src="fim-de-ano-arquivos/logo-proposta.png" alt="Logo proposta do Rocker’s Burguer: círculo branco com miolo amarelo, hambúrguer, duas guitarras, ROCKERS BURGUER, estrelas e 2023, sem a faixa lateral" style="width:500px;height:500px;object-fit:contain;display:block"><h3 style="margin-top:28px" class="ouro">Logo proposta</h3><p>Os mesmos elementos num círculo limpo, sem a faixa: encaixa inteira na foto redonda do perfil e nos selos dos vídeos.</p></div>
+</div>
+<div class="rodape"><p>Rocker’s Burger, identidade visual</p><p>16</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 17"><section id="animacao" class="escuro">
+<div style="display:grid;grid-template-columns:464px 1fr;gap:96px;align-items:center;flex:1">
+<video src="fim-de-ano-arquivos/logo-animacao.mp4" poster="fim-de-ano-arquivos/logo-animacao-still.jpg" aria-label="Animação vertical da logo proposta: o selo aparece e fica cercado por um anel de fogo, com faíscas sobre fundo preto" style="width:464px;height:824px;object-fit:cover;display:block" controls loop playsinline preload="metadata"></video>
+<div class="anima a2"><h2>A logo nova em movimento</h2><p class="lead">Uma animação curta, no formato do Stories e do Reels, para abrir e fechar os vídeos da casa.</p></div>
+</div>
+</section></div>
 </main>
 <script>
 (function(){
 var q=[].slice.call(document.querySelectorAll('.quadro')),i=0;
 function escala(){q.forEach(function(el){el.firstElementChild.style.setProperty('--s',el.clientWidth/1920);});}
-function mostra(n){i=Math.max(0,Math.min(q.length-1,n));q.forEach(function(el,k){el.classList.toggle('atual',k===i);});escala();}
+function mostra(n){i=Math.max(0,Math.min(q.length-1,n));q.forEach(function(el,k){el.classList.toggle('atual',k===i);var v=el.querySelector('video');if(v){if(k===i){v.currentTime=0;v.play().catch(function(){});}else v.pause();}});escala();}
 function sai(){document.body.classList.remove('apresentando');escala();}
 document.getElementById('apresentar').addEventListener('click',function(){document.body.classList.add('apresentando');mostra(0);var d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(function(){});});
 document.addEventListener('keydown',function(e){if(!document.body.classList.contains('apresentando'))return;
 if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();mostra(i+1);}
 else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();mostra(i-1);}
 else if(e.key==='Escape')sai();});
-document.addEventListener('click',function(e){if(!document.body.classList.contains('apresentando')||e.target.id==='apresentar')return;mostra(e.clientX>window.innerWidth/3?i+1:i-1);});
+document.addEventListener('click',function(e){if(!document.body.classList.contains('apresentando')||e.target.id==='apresentar'||e.target.tagName==='VIDEO')return;mostra(e.clientX>window.innerWidth/3?i+1:i-1);});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)sai();});
 window.addEventListener('resize',escala);if(window.ResizeObserver)new ResizeObserver(escala).observe(document.body);escala();
 })();
