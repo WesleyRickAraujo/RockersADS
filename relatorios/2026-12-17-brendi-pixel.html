@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Rocker's Burger · Relatório 26/11 a 16/12</title>
+<meta name="claude:search" content="Relatório de resultados de anúncios no Instagram de uma hamburgueria de tema rock, primeiro no formato com cardápio Brendi e pixel. Mostra os pedidos que vieram do Instagram, o investido ao lado dos pedidos, o recibo de um pedido do anúncio, pedidos por hora, toques no link por dia, o caminho no cardápio, carrinhos, cupom e o saldo da conta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Direção visual "Papel e mostarda": leitura de jornal de negócios, identidade da marca só nas faixas e no recibo.
+   Claro por padrão; escuro automático quando o celular está no modo escuro. Todas as cores e fontes ficam aqui. */
+:root{color-scheme:light dark;
+  --papel:light-dark(#ffffff,#121212);
+  --papel2:light-dark(#f3f3f1,#1c1c1b);
+  --tinta:light-dark(#151515,#f2f2f0);
+  --texto:light-dark(#3d3d3d,#c9c9c6);
+  --apoio:light-dark(#6e6e6b,#8f8f8b);
+  --linha:light-dark(#e2e2df,#2e2e2c);
+  --mostarda:#ffbd59;
+  --mostarda-tinta:light-dark(#9a5b00,#ffbd59);
+  --mostarda-fundo:light-dark(#fff3dc,#2a2111);
+  --verde-tinta:light-dark(#17693f,#6fd9a2);
+  --verde-fundo:light-dark(#e3f3ea,#14281d);
+  --barra:light-dark(#151515,#eaeae7);
+  --barra-off:light-dark(#d6d6d2,#3a3a38);
+  --faixa:#141414;
+  --fonte:'Archivo',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--fonte);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mostarda);color:#141414}
+.col{max-width:520px;margin:0 auto;padding:0 20px}
+h1,h2,.num{font-family:var(--fonte);font-stretch:118%;font-weight:850;letter-spacing:-.01em;color:var(--tinta)}
+h1{font-size:40px;line-height:1.02;margin:0 0 14px;text-wrap:balance}
+h2{font-size:28px;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px;color:var(--texto);text-wrap:pretty}
+strong{color:var(--tinta);font-weight:700}
+.nota{font-size:14px;color:var(--apoio);line-height:1.5}
+section{padding:44px 0;border-top:1px solid var(--linha)}
+
+/* Faixa da marca (topo): preto da logo, única área "de marca" além do recibo */
+.topo{background:var(--faixa);color:#fff;padding:22px 0 26px}
+.topo .col{display:flex;gap:14px;align-items:center}
+.topo img{width:64px;height:64px;border-radius:50%;flex:none}
+.topo b{display:block;font-stretch:118%;font-weight:850;font-size:19px;letter-spacing:.01em}
+.topo span{font-size:14px;color:#bdbdb8}
+.abre{padding-top:34px;padding-bottom:8px}
+
+/* Número principal: o maior elemento da página depois do título */
+.hero-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.hero-num .num{font-size:88px;line-height:.9}
+.hero-num em{font-style:normal;font-weight:700;font-size:20px;line-height:1.25;color:var(--tinta)}
+.destaque{background:var(--mostarda-fundo);border-radius:14px;padding:16px 18px;margin:16px 0 0}
+.destaque p{margin:0;color:var(--tinta)}
+
+/* Lista de números (sem cards): rótulo à esquerda, valor à direita, linhas finas */
+.dados{margin:26px 0 0;padding:0;list-style:none}
+.dados li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linha);color:var(--texto);font-size:16px}
+.dados li:first-child{border-top:1px solid var(--linha)}
+.dados .num{font-size:26px;font-stretch:110%}
+
+/* ASSINATURA: o recibo do pedido B-5001 (objeto real do restaurante) */
+.recibo{background:var(--papel2);margin:22px -4px 0;padding:22px 20px 26px;font-family:var(--mono);font-size:14px;color:var(--tinta);
+  --dente:9px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--dente)*2) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--dente)*2) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--dente)*2) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--dente)*2) 51% repeat-x}
+.recibo .cab{text-align:center;padding:10px 0 14px;border-bottom:1px dashed var(--apoio)}
+.recibo .cab b{display:block;font-size:16px;letter-spacing:.04em}
+.recibo .cab span{color:var(--apoio)}
+.recibo ol{list-style:none;margin:0;padding:12px 0;border-bottom:1px dashed var(--apoio)}
+.recibo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0}
+.recibo li span:last-child{color:var(--apoio)}
+.recibo .total{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0 6px;font-weight:600;font-size:18px}
+.recibo .rodape{text-align:center;color:var(--apoio);padding-top:8px;font-size:13px}
+.carimbo{display:inline-block;margin-top:10px;border:2px solid var(--mostarda-tinta);color:var(--mostarda-tinta);padding:4px 10px;border-radius:6px;transform:rotate(-3deg);font-weight:600;letter-spacing:.06em}
+
+/* Barra de participação */
+.parte{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--barra-off);margin:18px 0 8px}
+.parte i{display:block;background:var(--barra)}
+.parte-leg{display:flex;justify-content:space-between;font-size:14px;color:var(--apoio)}
+
+/* Gráfico de barras dia a dia: rótulo direto nos dias que importam, sem legenda solta */
+.graf{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;align-items:end;height:170px;margin:26px 0 6px;position:relative}
+.graf .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.graf .c i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--barra)}
+.graf .c.off i{background:var(--mostarda)}
+.graf .c.fechado i{background:none;border:1px dashed var(--barra-off);border-bottom:0}
+.graf .c em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--tinta)}
+.graf .c.off em{color:var(--mostarda-tinta)}
+.eixo{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;font-size:12px;color:var(--apoio);text-align:center;border-top:1px solid var(--tinta);padding-top:6px}
+.anota{font-size:14px;color:var(--texto);margin-top:16px;padding-left:12px;border-left:3px solid var(--mostarda)}
+
+/* Carrinhos: um quadrado por carrinho */
+.pontos{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:22px 0 14px}
+.pontos i{display:block;aspect-ratio:1;border-radius:3px;background:var(--barra)}
+.pontos i.x{background:var(--mostarda)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:6px 0 18px}
+.duas div{border-top:3px solid var(--barra);padding-top:8px}
+.duas div.x{border-color:var(--mostarda)}
+.duas .num{font-size:44px;line-height:1}
+.duas span{display:block;font-size:15px;color:var(--texto);margin-top:4px}
+
+/* Comparação de ticket */
+.cmp{margin:18px 0 6px}
+.cmp div{display:grid;grid-template-columns:124px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:10px 0;font-size:15px;color:var(--texto)}
+.cmp i{display:block;height:12px;border-radius:0 6px 6px 0;background:var(--barra-off)}
+.cmp div:first-child i{background:var(--mostarda)}
+.cmp b{text-align:right;color:var(--tinta);font-weight:700}
+
+/* Formatos de oferta: lista tipográfica, sem celulares desenhados */
+.formatos{list-style:none;margin:20px 0 0;padding:0;counter-reset:f}
+.formatos li{padding:16px 0;border-top:1px solid var(--linha)}
+.formatos b{display:block;font-stretch:112%;font-weight:800;font-size:20px;color:var(--tinta);line-height:1.2}
+.formatos span{color:var(--texto);font-size:16px}
+
+.sim{width:100%;border-collapse:collapse;margin:18px 0 10px;font-size:16px}
+.sim td{padding:13px 0;border-bottom:1px solid var(--linha);color:var(--texto);vertical-align:baseline}
+.sim td:last-child{text-align:right;white-space:nowrap;font-stretch:110%;font-weight:800;font-size:22px;color:var(--tinta)}
+
+.passos{margin:16px 0 0;padding-left:22px}
+.passos li{margin:0 0 14px;color:var(--texto)}
+.passos li::marker{font-weight:800;color:var(--tinta)}
+
+/* Faixa final do saldo: o único bloco em mostarda cheio, porque é a ação que o dono precisa fazer */
+.saldo{background:var(--mostarda);color:#141414;padding:36px 0 40px}
+.saldo h2{color:#141414}
+.saldo p{color:#2b2b2b}
+.saldo strong{color:#141414}
+.saldo .num{color:#141414;font-size:56px;line-height:1}
+/* Selos: só dois sentidos. Verde = resultado em pedidos e faturamento. Mostarda = oportunidade ou recarga. */
+.selo{display:inline-block;font:700 15px/1.3 var(--fonte);white-space:nowrap}
+.selo.ok{color:var(--verde-tinta)}
+.selo.op{color:var(--mostarda-tinta)}
+.saldo .selo.op{color:#141414}
+.selo + h2{margin-top:12px}
+h2 + .selo{margin:0 0 16px}
+/* A conta do período: investido nos anúncios ao lado dos pedidos do Instagram, mesmo período nos dois lados */
+.conta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;margin:18px 0 8px;border-top:3px solid var(--tinta);border-bottom:1px solid var(--linha)}
+.conta div{padding:12px 0 14px}
+.conta div+div{padding-left:16px;border-left:1px solid var(--linha)}
+.conta span{display:block;font-size:14px;color:var(--apoio);line-height:1.3}
+.conta .selo{display:inline-block;white-space:normal;color:var(--verde-tinta)}
+.conta .num{display:block;font-size:34px;line-height:1.1;margin:4px 0 8px;white-space:nowrap}
+footer{padding:26px 0 40px;font-size:13px;color:var(--apoio)}
+/* Acréscimos do relatório 17/12: gráfico com N colunas, pedidos por hora, funil do cardápio */
+.graf,.eixo{grid-template-columns:repeat(var(--n,13),minmax(0,1fr))}
+.graf{gap:4px}.eixo{gap:4px}
+.horas{margin:22px 0 8px}
+.horas div{display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:9px 0;font-size:15px;color:var(--texto)}
+.horas .b{display:flex;height:16px;background:var(--barra);border-radius:0 4px 4px 0;overflow:hidden}
+.horas .b i{display:block;height:100%;background:var(--barra)}
+.horas b{text-align:right;color:var(--tinta);font-weight:700;white-space:nowrap}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--apoio);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--barra)}
+.leg span+span::before{background:var(--barra-off)}
+.funil{list-style:none;margin:24px 0 0;padding:0}
+.funil li{padding:12px 0;border-top:1px solid var(--linha)}
+.funil li:last-child{border-bottom:1px solid var(--linha)}
+.funil .l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;color:var(--texto);font-size:16px}
+.funil .num{font-size:26px;font-stretch:110%}
+.funil i{display:block;height:8px;margin-top:8px;background:var(--barra);border-radius:0 4px 4px 0}
+</style>
+
+</head>
+<body>
+
+<header class="topo"><div class="col">
+<img src="../logo.png" alt="Logo Rocker's Burger">
+<div><b>Rocker's Burger</b><span>Relatório de anúncios no Instagram, 26 de novembro a 16 de dezembro de 2026</span></div>
+</div></header>
+
+<main>
+<div class="col abre">
+<h1>Três semanas de Brendi: o Instagram já é porta de pedido</h1>
+<p>Com o cardápio Brendi e o pixel no ar, a gente passou a acompanhar o caminho inteiro: quem vê o anúncio, quem abre o cardápio, quem monta o carrinho e quem paga.</p>
+
+<div class="hero-num"><span class="num">29</span><em>pedidos chegaram pelo Instagram e somaram R$&nbsp;2.162</em></div>
+<p class="nota">Pedidos entregues que entraram na Brendi marcados como Instagram (anúncios, perfil e link da bio), de 26/11 a 16/12. Não é o total da loja. Ticket médio desses pedidos: R$&nbsp;74,56.</p>
+<div class="conta" role="group" aria-label="Investido em anúncios e pedidos do Instagram, de 26/11 a 16/12">
+<div><span>Investido em anúncios</span><b class="num">R$&nbsp;279</b></div>
+<div><span>Em pedidos do Instagram</span><b class="num">R$&nbsp;2.162</b><span class="selo ok">Quase 8 vezes o investido</span></div>
+</div>
+<p class="nota">Mesmo período nos dois lados, de 26/11 a 16/12. O investido é o que foi pago à Meta, com impostos.</p>
+<div class="destaque"><p><strong>9 em cada 10 toques no link do Instagram vieram de um anúncio.</strong> É por esse link que o cliente chega ao cardápio e faz o pedido.</p></div>
+
+<ul class="dados">
+<li><span>Pessoas da região alcançadas pelos anúncios</span><span class="num">23,6&nbsp;mil</span></li>
+<li><span>Vezes que os anúncios apareceram</span><span class="num">38,2&nbsp;mil</span></li>
+<li><span>Toques no link vindos dos anúncios</span><span class="num">624</span></li>
+<li><span>Visitas ao perfil pelo anúncio de marca</span><span class="num">365</span></li>
+<li><span>Seguidores que vieram direto de um anúncio</span><span class="num">72</span></li>
+</ul>
+<p class="nota" style="margin-top:10px">Números da conta de anúncios da Meta, de 26/11 a 16/12.</p>
+</div>
+
+<section><div class="col">
+<h2>Um pedido fez o caminho inteiro, do Stories à retirada</h2>
+<p>Na sexta, 11/12, um cliente viu o anúncio, foi ao perfil, abriu o cardápio pelo link da bio e pagou com Pix. A Meta registrou cada passo, e o valor bate com a Brendi centavo por centavo.</p>
+<div class="recibo" role="group" aria-label="Recibo do pedido B-5001">
+<div class="cab"><b>ROCKER'S BURGER</b><span>Pedido B-5001, sexta 11/12/2026</span></div>
+<ol>
+<li><span>Viu o anúncio no Stories</span><span>raio do Parque 10</span></li>
+<li><span>Foi ao perfil e tocou no link</span><span>link da bio</span></li>
+<li><span>Montou o carrinho</span><span>cardápio Brendi</span></li>
+<li><span>Pagou com Pix</span><span>19h55</span></li>
+<li><span>Retirou o pedido</span><span>20h19</span></li>
+</ol>
+<div class="total"><span>TOTAL</span><span>R$&nbsp;45,43</span></div>
+<div class="rodape">Compra creditada pela Meta ao anúncio de pedido<br><span class="carimbo">CONFERIDO NA BRENDI</span></div>
+</div>
+<p class="nota" style="margin-top:18px">Esse pedido entrou na Brendi marcado como "link da bio": o anúncio leva a pessoa ao perfil e ela pede pelo link. É o caminho mais comum no Instagram, e é por isso que os pedidos que chegam pela bio também contam com o trabalho dos anúncios.</p>
+</div></section>
+
+<section><div class="col">
+<h2>Mais da metade dos pedidos do cardápio online vem do Instagram</h2>
+<p>Dos <strong>52 pedidos</strong> feitos pelo cardápio online da Brendi no período, <strong>31 chegaram marcados como Instagram</strong> (29 entregues). Além do cardápio online, a casa recebe pedidos pelo balcão, pelo telefone e pelo WhatsApp.</p>
+<div class="parte" aria-hidden="true"><i style="width:59.6%"></i></div>
+<div class="parte-leg"><span>Instagram, 31</span><span>Outras origens, 21</span></div>
+
+<ul class="dados" style="margin-top:28px">
+<li><span>Pedidos do Instagram pagos online, por Pix ou cartão</span><span class="num">29 de 29</span></li>
+<li><span>Faturamento desses pedidos</span><span class="num">R$&nbsp;2.162</span></li>
+</ul>
+<p class="nota" style="margin-top:10px">Quem vem do Instagram paga na hora, pelo próprio cardápio. O dinheiro entra antes de o burger sair da chapa.</p>
+
+<h2 style="margin-top:40px;font-size:24px">E pedem na hora em que o anúncio está no ar</h2>
+<p>O anúncio de pedido aparece das 18h às 22h. Os pedidos do Instagram se concentram entre 20h e 22h, o pico da casa.</p>
+<div class="horas" role="img" aria-label="Pedidos do Instagram por hora, de 26/11 a 16/12" id="horas"></div>
+<p class="nota" style="margin-top:10px">Pedidos do Instagram entregues, pela hora em que foram feitos, de 26/11 a 16/12.</p>
+</div></section>
+
+<section><div class="col">
+<h2>Quando o anúncio para, o link do Instagram quase para junto</h2>
+<p><strong>427 dos 471</strong> toques no link do Instagram de 2 a 16/12 vieram de anúncios.</p>
+<div class="parte" aria-hidden="true"><i style="width:90.7%"></i></div>
+<div class="parte-leg"><span>Anúncios, 91%</span><span>Outros, 9%</span></div>
+
+<div class="graf" id="graf" style="--n:15" role="img" aria-label="Toques no link do Instagram por dia, de 2 a 16 de dezembro"></div>
+<div class="eixo" id="eixo" style="--n:15"></div>
+<p class="anota">Com os anúncios no ar a noite toda, a média foi de <strong>41 toques por dia</strong>. Em 04 e 12/12, quando o saldo acabou no começo da noite, caiu para <strong>7 e 9</strong>. Dias 08 e 15 são terças, a casa fecha.</p>
+
+<ul class="dados" style="margin-top:30px">
+<li><span>Visitas ao perfil (26/11 a 16/12)</span><span class="num">1.441</span></li>
+<li><span>Novos seguidores (26/11 a 15/12)</span><span class="num">244</span></li>
+</ul>
+<p class="nota" style="margin-top:10px">Dados do Instagram (Business Suite). Quem segue hoje é quem pede amanhã: esse é o público que o anúncio de pedido passou a chamar.</p>
+</div></section>
+
+<section><div class="col">
+<h2>Desde terça, o anúncio de pedido fala com quem já conhece a casa</h2>
+<p>Com o pixel enchendo a lista de quem abriu o cardápio, ajustamos as duas campanhas no dia 15/12:</p>
+<ul class="formatos">
+<li><b>Pedido, no Stories</b><span>Das 18h às 22h, a até 4 km do Parque 10, para quem interagiu com o Instagram do Rocker's no último ano ou abriu o cardápio nos últimos 30 dias. Três vídeos (Chester, Chester em Reels e Amy Lee), com preço e botão direto para a Brendi.</span></li>
+<li><b>Descoberta, no Feed</b><span>Apresenta a casa para quem mora perto e ainda não segue, com Amy Lee e Ozzy. A meta é a visita ao perfil, onde a pessoa encontra o link de pedido.</span></li>
+<li><b>Pixel no cardápio</b><span>Cada abertura, carrinho e pagamento chega à Meta. É assim que o anúncio volta a aparecer para quem abriu o cardápio e ainda não pediu.</span></li>
+</ul>
+<h2 style="margin-top:36px;font-size:24px">A primeira noite, quarta 16/12</h2>
+<ul class="dados" style="margin-top:14px">
+<li><span>Toques no link pelo anúncio de pedido</span><span class="num">14</span></li>
+<li><span>Carrinho levado até a tela de pagamento</span><span class="num">1</span></li>
+<li><span>Visitas ao perfil pela Descoberta</span><span class="num">15</span></li>
+<li><span>Seguidores novos direto da Descoberta</span><span class="num">5</span></li>
+</ul>
+<p class="nota" style="margin-top:10px">Na primeira noite do público novo, o anúncio de pedido já levou um carrinho até o pagamento. Nas duas semanas anteriores, com público de quem ainda não conhecia a casa, foram 2 carrinhos. A leitura completa sai no próximo relatório.</p>
+</div></section>
+
+<section><div class="col">
+<h2>O cardápio abriu 2.817 vezes de 2 a 16/12</h2>
+<p>É o que o pixel (o código da Meta instalado no cardápio) registrou, do primeiro toque até a tela de pagamento:</p>
+<ul class="funil">
+<li><div class="l"><span>Aberturas do cardápio</span><span class="num">2.817</span></div></li>
+<li><div class="l"><span>Abriram um produto para ver de perto</span><span class="num">335</span></div></li>
+<li><div class="l"><span>Montaram carrinho</span><span class="num">122</span></div></li>
+<li><div class="l"><span>Foram até o pagamento</span><span class="num">78</span></div></li>
+</ul>
+<p class="nota" style="margin-top:12px">Aberturas contam cada vez que a página abre, não pessoas. Pedidos do balcão, do telefone e do WhatsApp não passam pelo cardápio e ficam fora desta conta.</p>
+</div></section>
+
+<section><div class="col">
+<span class="selo op">Oportunidade</span>
+<h2>122 carrinhos montados, 44 ficaram pelo caminho</h2>
+<p>Cada quadrado é um carrinho montado no cardápio de 2 a 16/12.</p>
+<div class="pontos" id="pontos" role="img" aria-label="122 carrinhos: 78 foram ao pagamento e 44 pararam antes"></div>
+<div class="duas">
+<div><span class="num">78</span><span>foram até o pagamento</span></div>
+<div class="x"><span class="num">44</span><span>pararam antes de pagar</span></div>
+</div>
+<p>Um em cada três carrinhos parou antes do pagamento. É gente que abriu o cardápio, escolheu o burger e estava com fome. <strong>Esse cliente já quer o Rocker's. Falta um motivo para fechar agora.</strong></p>
+</div></section>
+
+<section><div class="col">
+<h2>Quem usa cupom gasta mais</h2>
+<span class="selo ok">Ticket 4% maior com cupom</span>
+<p>O cupom de boas-vindas da Brendi, <strong>BEMVINDO10</strong>, trouxe <strong>11 pedidos de 11 clientes</strong>, mesmo sem aparecer em nenhum anúncio.</p>
+<div class="cmp" role="img" aria-label="Ticket médio: com cupom R$ 79,76, todos os pedidos R$ 76,44">
+<div><span>Com o cupom</span><i style="width:100%"></i><b>R$&nbsp;79,76</b></div>
+<div><span>Todos os pedidos</span><i style="width:95.8%"></i><b>R$&nbsp;76,44</b></div>
+</div>
+<p class="nota">Ticket médio. Relatório de vendas da Brendi, de 17/11 a 17/12.</p>
+
+<h2 style="margin-top:36px;font-size:24px">O próximo passo: o vídeo mostrar a vantagem</h2>
+<p>O anúncio já leva gente com fome ao cardápio. Nos próximos vídeos, a ideia é a vantagem aparecer escrita na tela, logo no primeiro segundo: um cupom, um mimo no primeiro pedido ou um combo por tempo limitado. Quem vê sente que é uma boa hora para pedir.</p>
+<p class="nota">A oferta, o valor e as regras ficam com vocês. Com um código só dos anúncios, cada pedido com cupom fica registrado na Brendi e aparece no próximo relatório.</p>
+</div></section>
+</main>
+
+<section class="saldo"><div class="col">
+<span class="selo op">Recarga</span>
+<h2>Adicionar saldo até sexta, 18/12</h2>
+<p><span class="num">R$&nbsp;55,78</span></p>
+<p>É o saldo da conta de anúncios hoje, quinta 17/12, pela manhã. No ritmo atual ele cobre quinta, sexta e sábado e deve acabar <strong>no sábado, 19/12, perto do fechamento</strong>. Adicionando até sexta, o domingo e a semana do Natal começam com os anúncios no ar.</p>
+</div></section>
+
+<footer><div class="col">Fontes: conta de anúncios da Meta, pixel do cardápio, Instagram (Business Suite) e Brendi (histórico de pedidos e relatório de vendas). Período de 26 de novembro a 16 de dezembro de 2026, salvo onde indicado.</div></footer>
+
+<script>
+{
+  // Toques no link por dia (Business Suite). off = saldo acabou à noite; fechado = terça.
+  const d=[['02',35],['03',42],['04',7,'off'],['05',49],['06',70],['07',42],['08',1,'fechado'],['09',31],['10',27],['11',39],['12',9,'off'],['13',47],['14',41],['15',0,'fechado'],['16',31]];
+  const max=70, alt=136;
+  document.getElementById('graf').innerHTML=d.map(([dia,v,t])=>`<div class="c ${t||''}"><em>${t==='fechado'?'':v}</em><i style="height:${t==='fechado'?alt*.12:Math.max(4,v/max*alt)}px"></i></div>`).join('');
+  document.getElementById('eixo').innerHTML=d.map(([dia])=>`<span>${dia}</span>`).join('');
+  // Pedidos do Instagram por hora (Brendi, entregues, 26/11 a 16/12)
+  const h=[['18h',3],['19h',5],['20h',8],['21h',10],['22h',3]];
+  document.getElementById('horas').innerHTML=h.map(([l,n])=>`<div><span>${l}</span><span class="b" style="width:${n/10*100}%"><i style="width:100%"></i></span><b>${n} ${n>1?'pedidos':'pedido'}</b></div>`).join('');
+  // 122 carrinhos: os 78 primeiros foram ao pagamento, os 44 últimos pararam antes
+  document.getElementById('pontos').innerHTML=Array.from({length:122},(_,i)=>`<i class="${i>=78?'x':''}"></i>`).join('');
+}
+</script>
+<script src="/RockersADS/nav.js?v=1512b"></script>
+</body>
+</html>
