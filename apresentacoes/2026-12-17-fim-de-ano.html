@@ -81,6 +81,15 @@ p{margin:0;font-size:30px;line-height:1.45;color:var(--texto)}
 .anima{animation:sobe .5s ease-out both}
 .a2{animation-delay:.15s}.a3{animation-delay:.3s}.a4{animation-delay:.45s}
 .barra{transform-origin:left center;animation:cresce .7s ease-out both}
+.bloco .num.menor{font-size:56px;white-space:normal;line-height:1.05}
+.ideia{display:grid;grid-template-columns:440px 1fr;gap:48px;padding:22px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.ideia .rot{font-size:34px;font-weight:850;font-stretch:118%;color:var(--tinta);line-height:1.12}
+.ideia .rot span{display:block;font-size:24px;font-weight:600;font-stretch:100%;color:var(--mostarda-tinta);margin-top:6px}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:2px solid var(--tinta)}
+.mes{padding:22px 28px 22px 0;border-bottom:1px solid var(--linha)}
+.mes .m{font-size:26px;font-weight:700;color:var(--apoio);margin-bottom:6px}
+.mes .n{font-size:34px;font-weight:850;font-stretch:118%;color:var(--tinta);line-height:1.12}
+.mes.destaque .n{color:var(--mostarda-tinta)}
 
 </style></head><body>
 <div class="barra-topo"><span>Rocker’s Burger, fim de dezembro e janeiro</span><button type="button" id="apresentar">Tela cheia</button></div>
@@ -176,6 +185,7 @@ p{margin:0;font-size:30px;line-height:1.45;color:var(--texto)}
 <div class="dia anima a2"><p class="d">Ter 22/12</p><p>Vídeos com a vantagem entram nos anúncios (terça, com a casa fechada)</p></div>
 <div class="dia anima a2"><p class="d ouro">Qui 24 e sex 25</p><p>Véspera e Natal: confirmar se a casa abre e em que horário</p></div>
 <div class="dia anima a3"><p class="d">Sáb 26 e dom 27</p><p>“A ceia acabou, a fome não”: o combo para dois ganha destaque</p></div>
+<div class="dia anima a3"><p class="d">Seg 28 e ter 29</p><p>Reels de agradecimento: obrigado a quem pediu, seguiu e fez parte do ano da casa</p></div>
 <div class="dia anima a3"><p class="d ouro">Qua 30 e qui 31</p><p>Último dia do combo de Natal e réveillon: confirmar funcionamento</p></div>
 </div>
 <div class="rodape"><p>Datas de funcionamento nos feriados a confirmar com vocês</p><p>9</p></div>
@@ -190,28 +200,53 @@ p{margin:0;font-size:30px;line-height:1.45;color:var(--texto)}
 <p class="lead" style="margin-top:56px">Depois das festas, o cliente fica mais atento ao bolso. Uma vantagem fixa e simples ajuda a casa a continuar sendo lembrada.</p>
 <div class="rodape"><p>Sugestão: no máximo duas ofertas no ar ao mesmo tempo, trocando a cada duas semanas</p><p>10</p></div>
 </section></div>
-<div class="quadro" aria-label="Slide 11"><section id="decisoes" class="com-rodape">
+<div class="quadro" aria-label="Slide 11"><section id="ideias" class="com-rodape">
+<h2>Janeiro: ideias com cara de casa de rock</h2>
+<div class="linhas" style="margin-top:40px">
+<div class="ideia anima"><p class="rot">Pulseira colecionável<span>Fidelidade</span></p><p>Pulseira de show com o nome da casa e um QR Code para a playlist do Rocker’s no Spotify. Juntou 10 pulseiras, ganha um mimo.</p></div>
+<div class="ideia anima a2"><p class="rot">Duelo de bandas<span>Vídeo com a Alterego</span></p><p>Gravação com a Alterego: cada parte do vídeo tocando a música de uma banda diferente.</p></div>
+<div class="ideia anima a3"><p class="rot">Aniversariante do mês<span>Cupom com o nome dele</span></p><p>O roqueiro que dá nome ao burger faz aniversário: cupom com o nome dele, por poucos dias e em quantidade limitada, e a playlist dele tocando o mês inteiro.</p></div>
+<div class="ideia anima a4"><p class="rot">Todo Reels vira Story<span>Regra de conteúdo</span></p><p>Cada ideia gravada para o Reels ganha uma versão curta para o Story, para quem já segue a casa ver primeiro.</p></div>
+</div>
+<div class="rodape"><p>Mimos, cupons e quantidades são decisão de vocês</p><p>11</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 12"><section id="aniversario" class="com-rodape">
+<h2>O aniversariante do mês já tem calendário</h2>
+<div class="meses">
+<div class="mes destaque anima"><p class="m">Fevereiro</p><p class="n">Kurt Cobain<br>20/02</p></div>
+<div class="mes anima"><p class="m">Março</p><p class="n">Chester<br>20/03</p></div>
+<div class="mes anima a2"><p class="m">Julho</p><p class="n">Matt Shadows<br>31/07</p></div>
+<div class="mes anima a2"><p class="m">Agosto</p><p class="n">James Hetfield 03/08</p></div>
+<div class="mes anima a3"><p class="m">Agosto</p><p class="n">Bruce Dickinson 07/08</p></div>
+<div class="mes anima a3"><p class="m">Agosto</p><p class="n">Robert Plant<br>20/08</p></div>
+<div class="mes anima a4"><p class="m">Dezembro</p><p class="n">Ozzy<br>03/12</p></div>
+<div class="mes anima a4"><p class="m">Dezembro</p><p class="n">Amy Lee<br>13/12</p></div>
+</div>
+<p class="lead" style="margin-top:40px">Nenhum burger da casa faz aniversário em janeiro. Então janeiro prepara a estreia, com pulseira e playlist, e <b>fevereiro abre com o Kurt Cobain</b>.</p>
+<div class="rodape"><p>Datas de nascimento dos músicos que dão nome aos burgers do cardápio</p><p>12</p></div>
+</section></div>
+<div class="quadro" aria-label="Slide 13"><section id="decisoes" class="com-rodape">
 <h2>O que precisamos combinar hoje</h2>
 <div style="margin-top:40px;border-top:2px solid var(--tinta)">
-<div class="check anima"><div class="caixa"></div><p><b>Quais ofertas entram</b> em dezembro (até duas) e qual fica para janeiro</p></div>
+<div class="check anima"><div class="caixa"></div><p><b>Quais ofertas entram</b> em dezembro (até duas) e quais ideias de janeiro saem do papel</p></div>
 <div class="check anima a2"><div class="caixa"></div><p><b>Valores e regras</b> de cada uma: item do mimo, valor do cupom, pedido mínimo, validade</p></div>
 <div class="check anima a2"><div class="caixa"></div><p><b>O código de cada cupom</b> criado por vocês na Brendi, para ele aparecer igualzinho nos vídeos</p></div>
 <div class="check anima a3"><div class="caixa"></div><p><b>Funcionamento nos feriados:</b> 24, 25 e 31 de dezembro e 1º de janeiro</p></div>
 <div class="check anima a3"><div class="caixa"></div><p><b>Dia de gravação</b> com a Deborah, com os lanches montados na hora</p></div>
 </div>
-<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>11</p></div>
+<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>13</p></div>
 </section></div>
-<div class="quadro" aria-label="Slide 12"><section id="acompanhar" class="com-rodape">
+<div class="quadro" aria-label="Slide 14"><section id="acompanhar" class="com-rodape">
 <h2>Como vamos acompanhar</h2>
 <div class="tres">
-<div class="bloco anima"><p class="num verde">Cupons usados</p><p>Quantos pedidos usaram o código mostrado nos vídeos, direto no relatório da Brendi</p></div>
-<div class="bloco anima a2"><p class="num verde">Pedidos</p><p>Pedidos vindos do Instagram e pedidos atribuídos aos anúncios, semana a semana</p></div>
-<div class="bloco anima a3"><p class="num">Carrinhos</p><p>Quantas visitas ao cardápio viram carrinho, para saber se a vantagem está convencendo</p></div>
+<div class="bloco anima"><p class="num menor verde">Cupons usados</p><p>Quantos pedidos usaram o código mostrado nos vídeos, direto no relatório da Brendi</p></div>
+<div class="bloco anima a2"><p class="num menor verde">Pedidos</p><p>Pedidos vindos do Instagram e pedidos atribuídos aos anúncios, semana a semana</p></div>
+<div class="bloco anima a3"><p class="num menor">Carrinhos</p><p>Quantas visitas ao cardápio viram carrinho, para saber se a vantagem está convencendo</p></div>
 </div>
 <p class="lead" style="margin-top:56px">Toda semana apresentamos esses números a vocês e ajustamos oferta e vídeo pelo que deu mais pedido.</p>
-<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>12</p></div>
+<div class="rodape"><p>Rocker’s Burger, plano de fim de ano</p><p>14</p></div>
 </section></div>
-<div class="quadro" aria-label="Slide 13"><section id="fecho" class="mostarda">
+<div class="quadro" aria-label="Slide 15"><section id="fecho" class="mostarda">
 <div style="flex:1"></div>
 <h1 class="anima" style="max-width:1560px;font-size:104px">A vitrine já está cheia. Agora a gente dá o motivo para entrar.</h1>
 <p class="lead anima a2" style="color:#3A2A0A">Os anúncios continuam levando gente ao cardápio. A vantagem faz mais dessas visitas virarem pedido.</p>
